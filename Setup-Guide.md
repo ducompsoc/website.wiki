@@ -84,7 +84,7 @@ npm start
 ```
 in your terminal/command line downloads the project's modules and their dependencies (via npm install) and runs the file app.js with node (via node app.js). If all is well, you should be greeted with the message
 ```bash
-Example app listening on port 3000!
+Example app listening on port 9000!
 ``` 
 
-Navigate to localhost:3000 in a web browser and you should recognise the CompSoc website!
+Navigate to localhost:9000 in a web browser (just type it in as you would a URL) and you should recognise the CompSoc website!
