@@ -29,3 +29,4 @@ app.listen(9000, function() {
   console.log('Example app listening on port 9000!');
 });
 ```
+Any HTTP GET requests to a file name in the public directory will return with a 200 OK response and should be shown (if requested through a web browser).
