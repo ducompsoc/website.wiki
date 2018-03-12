@@ -88,3 +88,7 @@ Example app listening on port 9000!
 ``` 
 
 Navigate to localhost:9000 in a web browser (just type it in as you would a URL) and you should recognise the CompSoc website!
+
+Where to go next:
+This tutorial was too simple - I just want to know how to edit pages!
+I'm following along, this seems to make sense. What else do I need to know?
