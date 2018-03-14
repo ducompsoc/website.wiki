@@ -50,3 +50,17 @@ div &copy; 2016-#{currentYear} Durham University CompSoc
 ```
 
 Taking a look at the website locally (by running `npm start`) we should see the familiar message `Example app listening on port 9000!` in the terminal, and at localhost:9000 in a web browser, the footer has changed to 2018. Hooray!
+
+So that's job done right? Not so fast! If you navigate to another page you'll see that the "to" year is completely missing. What gives?
+
+In breif, we only changed the `res.render` of the homepage route! We need to update the `res.render`s of all the routes to include `{currentYear:2018}`...
+
+Yes. But do we really want to change every single `res.render` call? This isn't very DRY and is extemely error prone. Express gives us a nice way to set this value application wide via `app.locals`.
+
+First let's remove the addition we made to line 64 of app.js. Either remove the code directly or you can use `git checkout app.js` on the command line to reset it.
+
+Next we want to add the line:
+```javascript
+app.locals.currentYear = 2018;
+```
+It doesn't matter too much where this line is placed, so long as it is after `app = express();` and before the `app.listen` is called.
