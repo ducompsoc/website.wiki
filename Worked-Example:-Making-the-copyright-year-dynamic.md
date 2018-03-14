@@ -10,3 +10,12 @@ block footer
   .footer
     div &copy; 2016-2017 Durham University CompSoc
 ```
+But how would I ever know this? Please don't be disheartened if you cannot find something immediately. It takes a while to get used to how the project is laid out (if you require proof of this, just look back at our early commits!).
+
+Pug is a templating language. Every time a route (the bit after the compsoc.tech) is requested, Pug is compiled into HTML. For the CompSoc homepage, this route is simply `/`. We can see how this route is handled (and where the Pug is compiled) by looking at [app.js](https://github.com/ducompsoc/website/blob/cefa6098fd45d48df3a94e07a8f2e4980ca3b913/app.js) (located in the project's root directory).
+
+Express is the webserver module that handles routes. An instance of an express "application" creatively called app is created on line 26:
+```javascript
+var app = express();
+```
+This is the main way of interacting with express. The app has many functions attached to it, for an HTTP GET request to the homepage, the one we are interested in is imaginatively named `get`. To see the full list of functions available via Express, consult the [documentation](https://expressjs.com/en/4x/api.html) (there are far too many functions to enumerate here, and their docs are pretty good!).
