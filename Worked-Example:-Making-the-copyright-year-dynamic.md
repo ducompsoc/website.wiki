@@ -40,3 +40,13 @@ app.set('view engine', 'pug');
 Q: This is a lot of effort. Why not use plain HTML?<br>
 A: If we used plain HTML there would be no chance at all of displaying dynamic content. Pug on the other hand can be passed variables! Let's see that now!
 
+Changing line 64 of app.js to
+```javascript
+res.render('index', {currentYear: 2018});
+```
+makes the currentYear local available to index.pug. If we want it to be displayed anywhere we'll also have to modify the pug directly. On line 18 of base.pug let's change to:
+```pug
+div &copy; 2016-#{currentYear} Durham University CompSoc
+```
+
+Taking a look at the website locally (by running `npm start`) we should see the familiar message `Example app listening on port 9000!` in the terminal, and at localhost:9000 in a web browser, the footer has changed to 2018. Hooray!
