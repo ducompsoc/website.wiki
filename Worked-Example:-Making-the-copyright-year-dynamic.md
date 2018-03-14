@@ -37,3 +37,6 @@ app.set('view engine', 'pug');
 ```
 `app.set(name, value)` assigns a setting, `name` to `value` (lifted straight from the express [docs](https://expressjs.com/en/4x/api.html#app.set) - I told you they were good!). So these two lines are setting up pug to be used as the view engine (line 33) and to use the directory named views as the directory that holds the page views. The whole concept of views is a bit much to explain here, but consider them the thing that is presented to the end user of the website. Without setting the view engine and the views directory, res.render would take plain text as input and treat it as plain HTML.
 
+Q: This is a lot of effort. Why not use plain HTML?
+A: If we used plain HTML there would be no chance at all of displaying dynamic content. Pug on the other hand can be passed variables! Let's see that now!
+
