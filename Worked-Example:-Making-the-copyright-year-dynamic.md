@@ -19,3 +19,12 @@ Express is the webserver module that handles routes. An instance of an express "
 var app = express();
 ```
 This is the main way of interacting with express. The app has many functions attached to it, for an HTTP GET request to the homepage, the one we are interested in is imaginatively named `get`. To see the full list of functions available via Express, consult the [documentation](https://expressjs.com/en/4x/api.html) (there are far too many functions to enumerate here, and their docs are pretty good!).
+
+We can see app.get in action on lines 63-65 of app.js:
+```javascript
+app.get('/', function (req, res) {
+    res.render('index');
+});
+```
+
+From this we can see that if a GET request is made to `/`, an anonymous function which is passed the request (`req`) and response(`res`) as parameters is called. This function in turn runs `res.render('index')` which renders (compiles) the index.pug page into HTML and sends it as a response to the request.
