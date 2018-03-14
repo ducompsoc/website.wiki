@@ -29,7 +29,7 @@ app.get('/', function (req, res) {
 
 From this we can see that if a GET request is made to `/`, an anonymous function which is passed the request (`req`) and response(`res`) as parameters is called. This function in turn runs `res.render('index')` which renders (compiles) the index.pug page into HTML and sends it as a response to the request.
 
-Q: How does `res.render('index')` know where to look for index.pug? And why don't I need the .pug extension?!
+Q: How does `res.render('index')` know where to look for index.pug? And why don't I need the .pug extension?!<br>
 A: On lines 32-33 of app.js an important functions of app (our express application instance remember!) is called twice:
 ```javascript
 app.set('views', './views');
