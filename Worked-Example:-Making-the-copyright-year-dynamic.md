@@ -72,7 +72,7 @@ app.use(function(req, res, next) {
 ```
 It doesn't matter too much where these lines are placed, so long as they are after `app = express();` and before the `app.listen` is called.
 
-`app.use` is another express application function. Essentially, for every route, the anonymous function will be called. So each time a request is made, the response (`res`) local `currentYear` will be set to 2018. For more information see .
+`app.use` is another express application function. Essentially, for every route, the anonymous function will be called. So each time a request is made, the response (`res`) local `currentYear` will be set to 2018. For more information see [how we use express middleware](https://github.com/ducompsoc/website/wiki/How-we-use-express-middleware).
 
 Reload the application (CTRL-C to stop if you ran `npm start` in the foreground, kill the process via `kill <PID>` if you ran it in the background somewhere and in both cases rerun `npm start`). You should now see that any page you navigate to contains the correct copyright year! 
 
@@ -80,10 +80,11 @@ Reload the application (CTRL-C to stop if you ran `npm start` in the foreground,
 
 Time to pop the champagne? Nearly! The issue is that we haven't changed much. Someone will still have to update the code every year to set `app.locals.currentYear` to the correct year. But now we're setting the value via javascript and not pug we can use a function to calculate the year from the current time for us!
 
-Changing the `app.locals.currentYear = 2018;` line to
+Changing the `res.locals.currentYear = 2018;` line to
 ```javascript
-app.locals.currentYear = new Date().getFullYear();
+res.locals.currentYear = new Date().getFullYear();
 ```
-does the trick!
+does the trick! A new date (according to our webserver's current date) will be computed for every request. Anybody requesting the website at any time in the future will see the correct copyright year displayed with no manual intervention.
 
-Reloading the website application, there should be no difference in output.
+Stretch:<br>
+Reloading the website application, there should be no difference in output. Can you prove the change to dynamic date was successful and it's not just working because you forgot to reload the application?
