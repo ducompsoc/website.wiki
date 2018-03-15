@@ -59,15 +59,20 @@ So that's job done right? Not so fast! If you navigate to another page (e.g. htt
 
 In breif, we only changed the `res.render` of the homepage route! We need to update the `res.render`s of all the routes to include `{currentYear: 2018}`...
 
-Yes. But do we really want to change every single `res.render` call? This isn't very DRY and is extemely error prone. Express gives us a nice way to set this value application wide via `app.locals`.
+Yes. But do we really want to change every single `res.render` call? This isn't very DRY and is extemely error prone. Express gives us a nice way to set this value for every route via `res.locals`.
 
 First let's remove the addition we made to line 64 of app.js. Either remove the code directly or you can use `git checkout app.js` on the command line to reset it.
 
-Next we want to add the line:
+Next we want to add the lines:
 ```javascript
-app.locals.currentYear = 2018;
+app.use(function(req, res, next) {
+  res.locals.currentYear = 2018;
+  next();
+});
 ```
-It doesn't matter too much where this line is placed, so long as it is after `app = express();` and before the `app.listen` is called.
+It doesn't matter too much where these lines are placed, so long as they are after `app = express();` and before the `app.listen` is called.
+
+`app.use` is another express application function. Essentially, for every route, the anonymous function will be called. So each time a request is made, the response (`res`) local `currentYear` will be set to 2018. For more information see .
 
 Reload the application (CTRL-C to stop if you ran `npm start` in the foreground, kill the process via `kill <PID>` if you ran it in the background somewhere and in both cases rerun `npm start`). You should now see that any page you navigate to contains the correct copyright year! 
 
