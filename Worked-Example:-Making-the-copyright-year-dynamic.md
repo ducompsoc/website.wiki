@@ -78,7 +78,7 @@ Reload the application (CTRL-C to stop if you ran `npm start` in the foreground,
 
 <Picture>
 
-Time to pop the champagne? Nearly! The issue is that we haven't changed much. Someone will still have to update the code every year to set `app.locals.currentYear` to the correct year. But now we're setting the value via javascript and not pug we can use a function to calculate the year from the current time for us!
+Time to pop the champagne? Nearly! The issue is that we haven't changed much. Someone will still have to update the code every year to set `res.locals.currentYear` to the correct year. But now we're setting the value via javascript and not pug we can use a function to calculate the year from the current time for us!
 
 Changing the `res.locals.currentYear = 2018;` line to
 ```javascript
