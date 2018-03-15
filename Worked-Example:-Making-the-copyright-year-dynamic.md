@@ -88,3 +88,11 @@ does the trick! A new date (according to our webserver's current date) will be c
 
 Stretch:<br>
 Reloading the website application, there should be no difference in output. Can you prove the change to dynamic date was successful and it's not just working because you forgot to reload the application?
+
+References:<br>
+https://pugjs.org/language/interpolation.html
+https://stackoverflow.com/questions/38044237/node-js-pass-a-variable-to-jade-pug
+https://gist.github.com/joepie91/c0069ab0e0da40cc7b54b8c2203befe1
+https://www.w3schools.com/js/js_date_methods.asp
+https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date
+https://expressjs.com/en/api.html#res.locals
