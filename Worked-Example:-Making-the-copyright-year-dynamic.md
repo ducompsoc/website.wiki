@@ -20,36 +20,36 @@ var app = express();
 ```
 This is the main way of interacting with express. The express application variable has many functions attached to it. For an HTTP GET request to the homepage, the one we are interested in is imaginatively named `get`. To see the full list of functions available via Express, consult the [documentation](https://expressjs.com/en/4x/api.html) (there are far too many functions to enumerate here, and their docs are pretty good!).
 
-We can see app.get in action on lines 63-65 of app.js:
+We can see `app.get` in action on lines 63-65 of `app.js`:
 ```javascript
 app.get('/', function (req, res) {
     res.render('index');
 });
 ```
 
-From this we can see that if a GET request is made to `/`, an anonymous function which is passed the request (`req`) and response(`res`) as parameters is called. This function in turn runs `res.render('index')` which renders (compiles) the index.pug page into HTML and sends it as a response to the request.
+From this we can see that if a GET request is made to `/`, an anonymous function which is passed the request (`req`) and response(`res`) as parameters is called. This function in turn runs `res.render('index')` which renders (~compiles) the `index.pug` page into HTML and sends it as a response to the request.
 
-Q: How does `res.render('index')` know where to look for index.pug? And why don't I need the .pug extension?!<br>
-A: On lines 32-33 of app.js an important functions of app (our express application instance remember!) is called twice:
+Q: How does `res.render('index')` know where to look for `index.pug`? And why don't I need the .pug extension?!<br>
+A: On lines 32-33 of app.js an important function of app (our express application instance remember!) is called twice:
 ```javascript
 app.set('views', './views');
 app.set('view engine', 'pug');
 ```
-`app.set(name, value)` assigns a setting, `name` to `value` (lifted straight from the express [docs](https://expressjs.com/en/4x/api.html#app.set) - I told you they were good!). So these two lines are setting up express to use pug as the view engine (line 33) and to use the directory named views as the directory that holds the page views (line 32). The whole concept of views is a bit much to explain here, but consider them the thing that is presented to the end user of the website. Without setting the view engine and the views directory, res.render would take plain text as input and treat it as plain HTML.
+`app.set(name, value)` assigns a setting, `name` to `value` (lifted straight from the express [docs](https://expressjs.com/en/4x/api.html#app.set) - I told you they were good!). So these two lines are setting up express to use pug as the view engine (line 33) and to use the directory named views as the directory that holds the page views (line 32). The whole concept of views is a bit much to explain here, but consider them the thing that is presented to the end user of the website. Without setting the view engine and the views directory, `res.render` would take plain text as input and treat it as plain HTML.
 
 Q: This is a lot of effort. Why not use plain HTML?<br>
 A: If we used plain HTML there would be no chance at all of displaying dynamic content. Pug on the other hand can be passed variables! Let's see that now!
 
-Changing line 64 of app.js to
+Changing line 64 of `app.js` to
 ```javascript
 res.render('index', {currentYear: 2018});
 ```
-makes the currentYear local available to index.pug. If we want it to be displayed anywhere we'll also have to modify the pug directly. On line 18 of base.pug let's change to:
+makes the `currentYear` local available to `index.pug`. If we want it to be displayed anywhere we'll also have to modify the pug directly. On line 18 of `base.pug` let's change to:
 ```pug
 div &copy; 2016-#{currentYear} Durham University CompSoc
 ```
 
-Taking a look at the website locally (by running `npm start`) we should see the familiar message `Example app listening on port 9000!` in the terminal, and at localhost:9000 in a web browser, the footer has changed to 2018. Hooray!
+Taking a look at the website locally (by running `npm start`) we should see the familiar message `Example app listening on port 9000!` in the terminal, and at `localhost:9000` in a web browser, the footer has changed to 2018. Hooray!
 
 <Picture>
 
@@ -61,7 +61,7 @@ In breif, we only changed the `res.render` of the homepage route! We need to upd
 
 Yes. But do we really want to change every single `res.render` call? This isn't very DRY and is extemely error prone. Express gives us a nice way to set this value for every route via `res.locals`.
 
-First let's remove the addition we made to line 64 of app.js. Either remove the code directly or you can use `git checkout app.js` on the command line to reset it.
+First let's remove the addition we made to line 64 of `app.js`. Either remove the code directly or you can use `git checkout app.js` on the command line to reset it.
 
 Next we want to add the lines:
 ```javascript
