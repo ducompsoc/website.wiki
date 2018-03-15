@@ -51,9 +51,13 @@ div &copy; 2016-#{currentYear} Durham University CompSoc
 
 Taking a look at the website locally (by running `npm start`) we should see the familiar message `Example app listening on port 9000!` in the terminal, and at localhost:9000 in a web browser, the footer has changed to 2018. Hooray!
 
-So that's job done right? Not so fast! If you navigate to another page you'll see that the "to" year is completely missing. What gives?
+<Picture>
 
-In breif, we only changed the `res.render` of the homepage route! We need to update the `res.render`s of all the routes to include `{currentYear:2018}`...
+So that's job done right? Not so fast! If you navigate to another page (e.g. http://localhost:9000/about) you'll see that the "to" year is completely missing. What gives?
+
+<Picture>
+
+In breif, we only changed the `res.render` of the homepage route! We need to update the `res.render`s of all the routes to include `{currentYear: 2018}`...
 
 Yes. But do we really want to change every single `res.render` call? This isn't very DRY and is extemely error prone. Express gives us a nice way to set this value application wide via `app.locals`.
 
@@ -64,3 +68,17 @@ Next we want to add the line:
 app.locals.currentYear = 2018;
 ```
 It doesn't matter too much where this line is placed, so long as it is after `app = express();` and before the `app.listen` is called.
+
+Reload the application (CTRL-C to stop if you ran `npm start` in the foreground, kill the process via `kill <PID>` if you ran it in the background somewhere and in both cases rerun `npm start`). You should now see that any page you navigate to contains the correct copyright year! 
+
+<Picture>
+
+Time to pop the champagne? Nearly! The issue is that we haven't changed much. Someone will still have to update the code every year to set `app.locals.currentYear` to the correct year. But now we're setting the value via javascript and not pug we can use a function to calculate the year from the current time for us!
+
+Changing the `app.locals.currentYear = 2018;` line to
+```javascript
+app.locals.currentYear = new Date().getFullYear();
+```
+does the trick!
+
+Reloading the website application, there should be no difference in output.
